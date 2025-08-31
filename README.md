@@ -281,25 +281,41 @@ cp .env.example .env
 
 #### **2️⃣ Configure Environment**
 
-Edit `.env` file with your API keys:
+🚨 **SECURITY NOTICE**: Never commit API keys to version control!
+
+```bash
+# Copy the environment template
+cp .env.example .env
+
+# Edit .env with your actual API keys
+nano .env  # or use your preferred editor
+```
+
+Required environment variables:
 
 ```env
-# 🤖 AI Configuration
-OPENROUTER_API_KEY=sk-or-your-key-here
+# 🤖 AI Configuration (Get free key at https://openrouter.ai/)
+OPENROUTER_API_KEY=your-actual-openrouter-key-here
 
-# 📧 Email Provider (choose one)
-RESEND_API_KEY=re_your-key-here
-# OR
-SENDGRID_API_KEY=SG.your-key-here
+# 📧 Email Provider (Get free key at https://resend.com/)
+RESEND_API_KEY=your-actual-resend-key-here
 
-# 🔐 Security
+# 🔐 Security (Generate secure values)
+SECRET_KEY=your-256-bit-secret-key-here
+ADMIN_PASS=your-secure-admin-password
+
+# 📧 Email Settings
 FROM_EMAIL="OutreachPilot <noreply@yourdomain.com>"
-ADMIN_PASS=your-secure-password
-SECRET_KEY=your-long-random-secret-key
 
 # 🗄️ Database (auto-configured for development)
 DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/outreachpilot
 ```
+
+**🔒 Security Best Practices:**
+- Generate secure secret key: `python -c "import secrets; print(secrets.token_hex(32))"`
+- Use strong admin password (12+ characters)
+- Never share or commit your `.env` file
+- See [SECURITY.md](SECURITY.md) for complete security guidelines
 
 #### **3️⃣ Start Development Environment**
 

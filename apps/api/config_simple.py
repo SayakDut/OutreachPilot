@@ -13,24 +13,24 @@ class Settings:
         # Database
         self.database_url = os.getenv("DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/outreachpilot")
         
-        # Security
-        self.secret_key = os.getenv("SECRET_KEY", "a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456")
-        self.admin_pass = os.getenv("ADMIN_PASS", "dev-admin-pass")
-        
-        # OpenRouter Configuration
-        self.openrouter_api_key = os.getenv("OPENROUTER_API_KEY", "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")
+        # Security - NO DEFAULT VALUES FOR SENSITIVE DATA
+        self.secret_key = os.getenv("SECRET_KEY")
+        self.admin_pass = os.getenv("ADMIN_PASS")
+
+        # OpenRouter Configuration - NO DEFAULT API KEYS
+        self.openrouter_api_key = os.getenv("OPENROUTER_API_KEY")
         self.openrouter_base_url = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
         self.openrouter_model = os.getenv("OPENROUTER_MODEL", "mistralai/mistral-7b-instruct:free")
         self.openrouter_fallback_model = os.getenv("OPENROUTER_FALLBACK_MODEL", "mistralai/mistral-7b-instruct:free")
-        
-        # Email providers
-        self.resend_api_key = os.getenv("RESEND_API_KEY", "re_hwmvCQKF_5qmTHjaYMXfMQ8wtszixcqBQ")
-        self.sendgrid_api_key = os.getenv("SENDGRID_API_KEY")
-        self.from_email = os.getenv("FROM_EMAIL", "OutreachPilot <onboarding@resend.dev>")
 
-        # Demo mode settings for Resend free tier
+        # Email providers - NO DEFAULT API KEYS
+        self.resend_api_key = os.getenv("RESEND_API_KEY")
+        self.sendgrid_api_key = os.getenv("SENDGRID_API_KEY")
+        self.from_email = os.getenv("FROM_EMAIL", "OutreachPilot <noreply@yourdomain.com>")
+
+        # Demo mode settings
         self.demo_mode = os.getenv("DEMO_MODE", "true").lower() == "true"
-        self.demo_email = os.getenv("DEMO_EMAIL", "procoder338@gmail.com")
+        self.demo_email = os.getenv("DEMO_EMAIL")
         
         # Public URLs
         self.public_base_url = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000")
@@ -62,7 +62,7 @@ def print_environment_checklist():
     
     validation_errors = []
     
-    # Check required variables
+    # Check required variables - ALL MUST BE SET IN ENVIRONMENT
     required_vars = [
         ("DATABASE_URL", settings.database_url),
         ("SECRET_KEY", settings.secret_key),
@@ -71,12 +71,18 @@ def print_environment_checklist():
         ("FROM_EMAIL", settings.from_email),
         ("PUBLIC_BASE_URL", settings.public_base_url),
     ]
-    
+
     for var_name, var_value in required_vars:
         if not var_value or var_value.strip() == "":
-            validation_errors.append(f"❌ {var_name} is required but not set")
+            validation_errors.append(f"❌ {var_name} is required but not set in environment variables")
+            print(f"❌ {var_name}: NOT SET - Please add to .env file")
         else:
             print(f"✅ {var_name}: configured")
+
+    # Validate secret key length
+    if settings.secret_key and len(settings.secret_key) < 32:
+        validation_errors.append("❌ SECRET_KEY should be at least 32 characters long for security")
+        print(f"⚠️  SECRET_KEY: Too short (minimum 32 characters required)")
     
     # Check email provider configuration
     has_resend = settings.resend_api_key and settings.resend_api_key.strip()
