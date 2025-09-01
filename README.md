@@ -839,32 +839,6 @@ git push origin feature/amazing-feature
 
 ---
 
-## 📊 Project Stats
-
-<div align="center">
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=SayakDut&repo=OutreachPilot&show_icons=true&theme=radical)
-
-[![GitHub Activity](https://github-readme-activity-graph.vercel.app/graph?username=SayakDut&theme=react-dark)](https://github.com/SayakDut/OutreachPilot)
-
-</div>
-
----
-
-## 🏆 Recognition & Awards
-
-<div align="center">
-
-| 🏅 **Achievement** | 📅 **Date** | 🎯 **Category** |
-|-------------------|-------------|----------------|
-| **Featured Project** | 2024 | AI/ML Innovation |
-| **Top Repository** | 2024 | Email Marketing Tools |
-| **Community Choice** | 2024 | Open Source Excellence |
-
-</div>
-
----
-
 ## 📄 License
 
 <div align="center">
